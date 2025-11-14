@@ -1,0 +1,194 @@
+{
+  "id": "zXqMHjsiYKkCDZqWmenuz",
+  "name": "New Workflow",
+  "workflowName": "New Workflow",
+  "itemType": "workflow",
+  "appId": "CrNKNsnAeiEEUEgVgQDMB",
+  "folderId": "AvoKKJQEYWzvjYHYHhObW",
+  "type": "ORCHESTRATION",
+  "version": "0.0.1",
+  "steps": [
+    {
+      "id": "clWHubFvLesNBSeBzFBNs",
+      "stepName": "Response",
+      "stepType": "SIMPLE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "Response",
+        "activityGroup": "Common",
+        "activityType": "SIMPLE",
+        "name": "Response",
+        "description": "",
+        "stream": false,
+        "streamResource": "ref:{\"id\":\"\",\"name\":\"\"}",
+        "output": "",
+        "showHttpFormSelectionPanel": false,
+        "config.name": "Response",
+        "sourceSchemas": [
+          "qhxCvgknpcPVbqBDyfZps"
+        ],
+        "targetSchema": "corZIarOpBEqaLbtOYncH"
+      }
+    },
+    {
+      "id": "hRYUTfvfoChQPNdHcZgjK",
+      "stepName": "End",
+      "stepType": "END",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityType": "END",
+        "activityName": "End",
+        "activityGroup": "Common",
+        "name": "End",
+        "sourceSchemas": [
+          "clWHubFvLesNBSeBzFBNs",
+          "qhxCvgknpcPVbqBDyfZps"
+        ]
+      }
+    },
+    {
+      "id": "qhxCvgknpcPVbqBDyfZps",
+      "stepName": "RESTService",
+      "stepType": "EVENT_SOURCE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "RESTService",
+        "activityGroup": "HTTP",
+        "activityType": "EVENT_SOURCE",
+        "name": "RESTService",
+        "description": "",
+        "path": "/test/{userId}",
+        "method": [
+          "POST"
+        ],
+        "allowedMediaTypes": [
+          "application/json"
+        ],
+        "output": "xUzUlhHzdORAlgxuGXLhr",
+        "headers": [],
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "userId",
+            "type": "text"
+          }
+        ],
+        "showHttpFormSelectionPanel": false,
+        "config.name": "RESTService",
+        "sourceSchemas": []
+      },
+      "activityCluster": null
+    }
+  ],
+  "transitions": [
+    {
+      "id": "EkYezlVVukDImhETEYkAc",
+      "from": "clWHubFvLesNBSeBzFBNs",
+      "to": "hRYUTfvfoChQPNdHcZgjK",
+      "handleMap": {
+        "source": "clWHubFvLesNBSeBzFBNs_2",
+        "target": "hRYUTfvfoChQPNdHcZgjK_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    },
+    {
+      "id": "HDDNnreTOfUonnWMQFUdA",
+      "from": "qhxCvgknpcPVbqBDyfZps",
+      "to": "clWHubFvLesNBSeBzFBNs",
+      "handleMap": {
+        "source": "qhxCvgknpcPVbqBDyfZps_1",
+        "target": "clWHubFvLesNBSeBzFBNs_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    }
+  ],
+  "diagram": {
+    "clWHubFvLesNBSeBzFBNs": {
+      "x": 304,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "left",
+          "id": "clWHubFvLesNBSeBzFBNs_1"
+        },
+        {
+          "type": "source",
+          "position": "right",
+          "id": "clWHubFvLesNBSeBzFBNs_2"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": "left"
+    },
+    "hRYUTfvfoChQPNdHcZgjK": {
+      "x": 512,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "left",
+          "id": "hRYUTfvfoChQPNdHcZgjK_1"
+        }
+      ],
+      "sourcePosition": null,
+      "targetPosition": "left"
+    },
+    "qhxCvgknpcPVbqBDyfZps": {
+      "x": 16,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "right",
+          "id": "qhxCvgknpcPVbqBDyfZps_1"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": null
+    }
+  },
+  "mappings": {
+    "clWHubFvLesNBSeBzFBNs": {
+      "metaInfo": {
+        "id": "clWHubFvLesNBSeBzFBNs",
+        "versionInfo": {
+          "version": "1.0.0"
+        },
+        "name": "Response",
+        "description": "This activity is for Response."
+      },
+      "mappings": {
+        "Response": {
+          "body": {
+            "id": "$.RESTService.pathParams.userId",
+            "name": "$.RESTService.body.userName",
+            "containerName": "$.RESTService.body.userContainer"
+          }
+        }
+      },
+      "attributes": {}
+    }
+  },
+  "notes": [],
+  "config": {
+    "name": "New Workflow"
+  }
+}

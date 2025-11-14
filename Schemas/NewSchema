@@ -1,0 +1,39 @@
+{
+  "id": "xUzUlhHzdORAlgxuGXLhr",
+  "name": "NewSchema",
+  "appId": "CrNKNsnAeiEEUEgVgQDMB",
+  "folderId": "CebyUOnihwsMRxstocNzv",
+  "content": {
+    "type": "json-schema",
+    "destination": "source",
+    "content": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "NewSchema",
+      "type": "object",
+      "properties": {
+        "userName": {
+          "type": "string",
+          "default": "",
+          "examples": [
+            ""
+          ]
+        },
+        "userContainer": {
+          "type": "string",
+          "default": "",
+          "examples": [
+            ""
+          ]
+        }
+      },
+      "required": [
+        "userName",
+        "userContainer"
+      ]
+    },
+    "name": "NewSchema",
+    "schemaSource": "file"
+  },
+  "itemType": "appSchemas",
+  "gitEnabled": true
+}
